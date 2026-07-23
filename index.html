@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Cyprus King Enterprises</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+
+<div class="logo">
+
+<img src="logo.png" alt="Cyprus King Enterprises">
+
+<h2>Cyprus King</h2>
+
+</div>
+
+
+
+<div class="search">
+
+<input
+type="text"
+id="search-input"
+placeholder="Search products..."
+onkeyup="searchProducts()"
+>
+
+<button onclick="searchProducts()">Search</button>
+
+</div>
+
+
+
+<div class="menu">
+
+<a href="#">Home</a>
+
+<a href="shop.html">
+Shop
+</a>
+
+<a href="track-order.html">
+Track Order
+</a>
+
+<a href="#">About</a>
+
+<a href="#">Contact</a>
+
+</div>
+
+<a href="wishlist.html">
+
+❤️ Wishlist
+
+</a>
+
+
+<a href="cart.html" class="cart">
+
+🛒 Cart: <span id="cart-count">0</span>
+
+</a>
+
+
+</nav>
+
+
+
+
+<section class="hero">
+
+
+<div class="hero-text">
+
+
+<h1>
+Shop Quality Products With Cyprus King Enterprises
+</h1>
+
+
+<p>
+Discover premium products and reliable services all in one place.
+</p>
+
+
+<button>
+Shop Now
+</button>
+
+
+</div>
+
+
+
+<div class="hero-image">
+
+<img src="logo2.png" alt="Cyprus King Enterprises">
+
+</div>
+
+
+</section>
+
+
+
+
+
+<section class="categories">
+
+
+<h2>Shop By Category</h2>
+
+
+
+<div class="category-container">
+
+
+<div class="category-card">
+
+<h3>👕 Fashion</h3>
+
+<p>Latest clothing and accessories.</p>
+
+</div>
+
+
+
+<div class="category-card">
+
+<h3>📱 Electronics</h3>
+
+<p>Modern gadgets and devices.</p>
+
+</div>
+
+
+
+
+<div class="category-card">
+
+<h3>💻 Digital Products</h3>
+
+<p>Online services and digital solutions.</p>
+
+</div>
+
+
+
+
+<div class="category-card">
+
+<h3>🏢 Business</h3>
+
+<p>Professional business solutions.</p>
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<main>
+
+
+<img src="logo.png" alt="Cyprus King Enterprises Logo" width="200">
+
+
+
+<h2>
+Welcome to Cyprus King Enterprises
+</h2>
+
+
+
+<p>
+Hello! My name is Chinedu.
+</p>
+
+
+
+<p>
+I am the CEO and Founder of Cyprus King Enterprises.
+</p>
+
+
+
+<h2>
+About Our Company
+</h2>
+
+
+
+<p>
+Cyprus King Enterprises is a business focused on providing quality products and services to our customers.
+</p>
+
+
+
+
+<h2>
+Featured Products
+</h2>
+
+
+
+
+<div class="products" id="product-container">
+
+</div>
+
+
+
+
+<section>
+
+<a href="mailto:chizzyperruzi@gmail.com">
+
+<button>
+Contact Us
+</button>
+
+</a>
+
+
+</section>
+
+
+
+
+<a href="https://www.instagram.com/chineduaugustineokoh?igsh=MWE1dnVuN2M2dWp2dg%3D%3D&utm_source=qr" target="_blank">
+
+Instagram
+
+</a>
+
+
+
+</main>
+
+
+
+
+
+
+<footer>
+
+
+
+<div class="footer-container">
+
+
+
+<div class="footer-box">
+
+
+<h3>
+Cyprus King Enterprises
+</h3>
+
+
+<p>
+Providing quality products and digital solutions for our customers.
+</p>
+
+
+</div>
+
+
+
+
+<div class="footer-box">
+
+
+<h3>
+Quick Links
+</h3>
+
+
+<a href="#">
+Home
+</a>
+
+
+<a href="#">
+Shop
+</a>
+
+
+<a href="#">
+About
+</a>
+
+
+<a href="#">
+Contact
+</a>
+
+
+
+</div>
+
+
+
+
+<div class="footer-box">
+
+
+<h3>
+Contact
+</h3>
+
+
+<p>
+Email: chizzyperruzi@gmail.com
+</p>
+
+
+<p>
+Phone: +2347045365298
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<p class="copyright">
+
+© 2026 Cyprus King Enterprises. All Rights Reserved.
+
+</p>
+
+
+
+</footer>
+
+
+
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getDatabase } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyBK0Omq_XYhGrRDcal3U8atADLgcNB1n50",
+
+authDomain: "cyprus-king-enterprises.firebaseapp.com",
+
+projectId: "cyprus-king-enterprises",
+
+storageBucket: "cyprus-king-enterprises.firebasestorage.app",
+
+messagingSenderId: "590851957462",
+
+appId: "1:590851957462:web:ece608d32e7e8a77965f77",
+
+measurementId: "G-8022TJKXB2"
+
+};
+
+
+
+const app = initializeApp(firebaseConfig);
+
+
+const database = getDatabase(app);
+
+
+window.firebaseDatabase = database;
+
+
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import { getDatabase } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyBK0Omq_XYhGrRDcal3U8atADLgcNB1n50",
+
+authDomain: "cyprus-king-enterprises.firebaseapp.com",
+
+projectId: "cyprus-king-enterprises",
+
+storageBucket: "cyprus-king-enterprises.firebasestorage.app",
+
+messagingSenderId: "590851957462",
+
+appId: "1:590851957462:web:ece608d32e7e8a77965f77",
+
+measurementId: "G-8022TJKXB2"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const database = getDatabase(app);
+
+
+window.firebaseDatabase = database;
+
+window.firebaseModules = {
+
+getDatabase,
+
+};
+
+</script>
+
+<script type="module" src="script.js"></script>
+
+
+</body>
+
+
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Shop - Cyprus King Enterprises</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<div class="logo">
+
+<img src="logo.png">
+
+<h2>Cyprus King</h2>
+
+</div>
+
+
+<div class="menu">
+
+<a href="index.html">Home</a>
+
+<a href="shop.html">Shop</a>
+
+
+<a href="wishlist.html">
+
+❤️ Wishlist
+
+</a>
+
+<a href="cart.html" class="cart">
+🛒 Cart: <span id="cart-count">0</span>
+</a>
+
+</div>
+
+
+</nav>
+
+
+
+<section>
+
+<h1>
+Shop Our Products
+</h1>
+
+
+<p>
+Browse our premium products and services.
+</p>
+
+
+</section>
+
+<div class="search">
+
+<input
+type="text"
+id="search-input"
+placeholder="Search products..."
+onkeyup="searchProducts()"
+>
+
+<button onclick="searchProducts()">
+Search
+</button>
+
+</div>
+
+<div class="sort-box">
+
+
+<select id="sort-products" onchange="sortProducts()">
+
+
+<option value="">
+Sort Products
+</option>
+
+
+<option value="low">
+
+Price Low - High
+
+</option>
+
+
+<option value="high">
+
+Price High - Low
+
+</option>
+
+
+<option value="az">
+
+Name A - Z
+
+</option>
+
+
+</select>
+
+
+</div>
+
+<div class="filter-buttons">
+
+
+<button onclick="filterProducts('All')">
+All
+</button>
+
+
+<button onclick="filterProducts('Fashion')">
+👕 Fashion
+</button>
+
+
+<button onclick="filterProducts('Electronics')">
+📱 Electronics
+</button>
+
+
+<button onclick="filterProducts('Digital')">
+💻 Digital
+</button>
+
+
+</div>
+
+<div class="products" id="product-container">
+
+
+</div>
+
+
+
+<script type="module" src="script.js"></script>
+
+
+</body>
+
+</html>

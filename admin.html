@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Admin Dashboard - Cyprus King Enterprises</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+<h2>
+Cyprus King Admin
+</h2>
+
+
+<a href="index.html">
+View Store
+</a>
+
+
+<button onclick="openPasswordBox()">
+Change Password
+</button>
+
+
+<button onclick="adminLogout()">
+Logout
+</button>
+
+
+</nav>
+
+
+
+
+<div class="admin-header">
+
+
+<h1>
+Cyprus King Admin Dashboard
+</h1>
+
+
+<p>
+Manage products, orders and store settings.
+</p>
+
+
+
+<div class="admin-tabs">
+
+
+<button onclick="showAdminSection('dashboard-section')">
+📊 Dashboard
+</button>
+
+
+<button onclick="showAdminSection('products-section')">
+🛍 Products
+</button>
+
+
+<button onclick="showAdminSection('orders-section')">
+📦 Orders
+</button>
+
+
+<button onclick="showAdminSection('settings-section')">
+⚙ Settings
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- DASHBOARD -->
+
+
+<div id="dashboard-section" class="admin-section dashboard">
+
+
+<div class="stat-box">
+
+<h3>
+Total Products
+</h3>
+
+<p id="total-products">
+0
+</p>
+
+</div>
+
+
+
+<div class="stat-box">
+
+<h3>
+Total Orders
+</h3>
+
+<p id="total-orders">
+0
+</p>
+
+</div>
+
+
+
+<div class="stat-box">
+
+<h3>
+Total Revenue
+</h3>
+
+<p id="total-revenue">
+$0
+</p>
+
+</div>
+
+
+
+<div class="stat-box">
+
+<h3>
+Pending Orders
+</h3>
+
+<p id="pending-orders">
+0
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- SETTINGS -->
+
+
+<div id="settings-section" class="admin-section admin-box">
+
+
+<h2>
+Store Settings
+</h2>
+
+
+<input
+id="store-name"
+placeholder="Business Name"
+>
+
+
+
+<input
+id="store-phone"
+placeholder="Phone Number"
+>
+
+
+
+<input
+id="store-email"
+placeholder="Email Address"
+>
+
+
+
+<input
+type="file"
+id="store-logo"
+accept="image/*"
+>
+
+
+
+<button onclick="saveStoreSettings()">
+
+Save Settings
+
+</button>
+
+
+</div>
+
+
+
+
+
+<!-- PASSWORD -->
+
+
+<div id="password-box" style="display:none;">
+
+
+<h2>
+Change Password
+</h2>
+
+
+
+<input
+id="new-password"
+type="password"
+placeholder="Enter New Password"
+>
+
+
+
+<button onclick="saveNewPassword()">
+
+Save
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+<!-- PRODUCTS -->
+
+
+<div id="products-section" class="admin-section">
+
+
+<h1>
+Product Management
+</h1>
+
+
+
+
+<div class="admin-box">
+
+
+<input
+id="product-name"
+placeholder="Product Name"
+>
+
+
+
+<input
+id="product-price"
+type="number"
+placeholder="Product Price"
+>
+
+
+
+<input
+id="product-category"
+placeholder="Category"
+>
+
+
+
+<input
+type="file"
+id="product-image"
+accept="image/*"
+>
+
+
+
+<img
+id="image-preview"
+style="width:120px;margin-top:10px;"
+>
+
+
+
+<textarea
+id="product-description"
+placeholder="Product Description">
+</textarea>
+
+
+
+<button onclick="addNewProduct()">
+
+Add Product
+
+</button>
+
+
+
+</div>
+
+<!-- EDIT PRODUCT BOX -->
+
+
+<div id="edit-box" style="display:none;">
+
+
+<h2>
+Edit Product
+</h2>
+
+
+
+<input
+id="edit-name"
+placeholder="Product Name"
+>
+
+
+
+<br><br>
+
+
+
+<input
+id="edit-price"
+type="number"
+placeholder="Product Price"
+>
+
+
+
+<br><br>
+
+
+
+<input
+id="edit-category"
+placeholder="Category"
+>
+
+
+
+<br><br>
+
+
+
+<input
+type="file"
+id="edit-image"
+accept="image/*"
+>
+
+
+
+<img
+id="edit-image-preview"
+style="width:120px;margin-top:10px;"
+>
+
+
+
+<br><br>
+
+
+
+<textarea
+id="edit-description"
+placeholder="Description">
+</textarea>
+
+
+
+<br><br>
+
+
+
+<button onclick="saveEditedProduct()">
+
+Save Changes
+
+</button>
+
+
+
+<button onclick="closeEditBox()">
+
+Cancel
+
+</button>
+
+
+
+</div>
+
+
+
+
+
+<h2>
+Products List
+</h2>
+
+
+
+<div id="admin-products">
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- ORDERS -->
+
+
+<div id="orders-section" class="admin-section">
+
+
+<h2>
+Customer Orders
+</h2>
+<input 
+id="order-search"
+placeholder="Search Order Number or Customer Name"
+onkeyup="searchOrders()"
+>
+
+
+
+<div id="admin-orders">
+</div>
+
+
+
+</div>
+
+
+
+
+
+<script src="script.js"></script>
+
+
+
+
+<script>
+
+
+// ADMIN LOGIN CHECK
+
+
+if(localStorage.getItem("adminLogin") !== "true"){
+
+window.location.href="login.html";
+
+}
+
+
+
+let editingIndex = null;
+
+
+
+
+
+window.onload = function(){
+
+
+loadAdminProducts();
+
+
+loadAdminOrders();
+
+
+loadDashboard();
+
+
+};
+
+
+
+
+
+
+// DASHBOARD
+
+
+function loadDashboard(){
+
+
+let products =
+JSON.parse(localStorage.getItem("products"))
+|| [];
+
+
+
+let orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+
+
+let revenue = 0;
+
+let pending = 0;
+
+
+
+orders.forEach(function(order){
+
+
+revenue += Number(order.total);
+
+
+
+if(order.status === "Pending"){
+
+pending++;
+
+}
+
+
+});
+
+
+
+document.getElementById("total-products").innerHTML =
+products.length;
+
+
+
+document.getElementById("total-orders").innerHTML =
+orders.length;
+
+
+
+document.getElementById("total-revenue").innerHTML =
+"$" + revenue;
+
+
+
+document.getElementById("pending-orders").innerHTML =
+pending;
+
+
+}
+
+
+
+
+
+// LOAD PRODUCTS
+
+
+function loadAdminProducts(){
+
+
+let box =
+document.getElementById("admin-products");
+
+
+
+let products =
+JSON.parse(localStorage.getItem("products"))
+|| [];
+
+
+
+box.innerHTML="";
+
+
+
+if(products.length === 0){
+
+
+box.innerHTML =
+"<h3>No products found</h3>";
+
+
+return;
+
+}
+
+
+
+products.forEach(function(product,index){
+
+
+box.innerHTML += `
+
+
+<div class="product-card">
+
+
+<img src="${product.image}">
+
+
+<h3>${product.name}</h3>
+
+
+<p>${product.category}</p>
+
+
+<h4>$${product.price}</h4>
+
+
+<p>${product.description || ""}</p>
+
+
+
+<button onclick="editAdminProduct(${index})">
+
+Edit
+
+</button>
+
+
+
+<button onclick="deleteAdminProduct(${index})">
+
+Delete
+
+</button>
+
+
+
+</div>
+
+
+`;
+
+
+});
+
+
+}
+
+
+
+
+
+
+// DELETE PRODUCT
+
+
+function deleteAdminProduct(index){
+
+
+let products =
+JSON.parse(localStorage.getItem("products"))
+|| [];
+
+
+
+if(confirm("Delete this product?")){
+
+
+products.splice(index,1);
+
+
+
+localStorage.setItem(
+"products",
+JSON.stringify(products)
+);
+
+
+
+location.reload();
+
+
+}
+
+
+}
+
+
+
+
+
+
+// EDIT PRODUCT
+
+
+function editAdminProduct(index){
+
+
+let products =
+JSON.parse(localStorage.getItem("products"))
+|| [];
+
+
+
+let product =
+products[index];
+
+
+
+editingIndex = index;
+
+
+
+document.getElementById("edit-box").style.display="block";
+
+
+
+document.getElementById("edit-name").value =
+product.name;
+
+
+
+document.getElementById("edit-price").value =
+product.price;
+
+
+
+document.getElementById("edit-category").value =
+product.category;
+
+
+
+document.getElementById("edit-description").value =
+product.description || "";
+
+
+
+window.scrollTo(0,0);
+
+
+}
+
+
+
+// SAVE EDITED PRODUCT
+
+
+function saveEditedProduct(){
+
+
+let products =
+JSON.parse(localStorage.getItem("products"))
+|| [];
+
+
+
+products[editingIndex]={
+
+
+name:
+document.getElementById("edit-name").value,
+
+
+price:
+Number(document.getElementById("edit-price").value),
+
+
+category:
+document.getElementById("edit-category").value,
+
+
+image:
+products[editingIndex].image,
+
+
+description:
+document.getElementById("edit-description").value
+
+
+};
+
+
+
+localStorage.setItem(
+"products",
+JSON.stringify(products)
+);
+
+
+
+alert("Product Updated Successfully");
+
+
+location.reload();
+
+
+}
+
+
+
+
+
+function closeEditBox(){
+
+
+document.getElementById("edit-box").style.display="none";
+
+
+}
+
+
+
+
+
+
+// LOAD ORDERS
+
+
+function loadAdminOrders(){
+
+
+let box =
+document.getElementById("admin-orders");
+
+
+
+let orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+
+
+box.innerHTML="";
+
+
+
+if(orders.length === 0){
+
+
+box.innerHTML =
+"<h3>No orders yet</h3>";
+
+
+return;
+
+
+}
+
+
+
+orders.forEach(function(order,index){
+
+
+let products="";
+
+
+
+order.products.forEach(function(item){
+
+
+products +=
+
+item.name +
+" x" +
+item.quantity +
+"<br>";
+
+
+
+});
+
+
+
+box.innerHTML += `
+
+
+<div class="product-card">
+
+
+<h3>
+${order.orderNumber}
+</h3>
+
+
+<p>
+Customer: ${order.customerName}
+</p>
+
+
+<p>
+Phone: ${order.phone}
+</p>
+
+
+<p>
+Address: ${order.address}
+</p>
+
+
+<p>
+Products:
+<br>
+${products}
+</p>
+
+
+<h4>
+Total: $${order.total}
+</h4>
+
+
+
+<select onchange="changeOrderStatus(${index},this.value)">
+
+
+<option ${order.status=="Pending"?"selected":""}>
+Pending
+</option>
+
+
+<option ${order.status=="Processing"?"selected":""}>
+Processing
+</option>
+
+
+<option ${order.status=="Completed"?"selected":""}>
+Completed
+</option>
+
+
+<option ${order.status=="Cancelled"?"selected":""}>
+Cancelled
+</option>
+
+
+</select>
+
+
+
+<br><br>
+
+
+
+<button onclick="deleteOrder(${index})">
+
+Delete Order
+
+</button>
+
+
+
+</div>
+
+
+`;
+
+
+});
+
+
+}
+
+
+
+
+
+function changeOrderStatus(index,status){
+
+
+let orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+
+
+orders[index].status = status;
+
+
+
+localStorage.setItem(
+"orders",
+JSON.stringify(orders)
+);
+
+
+
+location.reload();
+
+
+}
+
+
+
+
+
+
+function deleteOrder(index){
+
+
+let orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+
+
+if(confirm("Delete this order?")){
+
+
+orders.splice(index,1);
+
+
+
+localStorage.setItem(
+"orders",
+JSON.stringify(orders)
+);
+
+
+
+location.reload();
+
+
+}
+
+
+}
+
+
+
+
+
+// IMAGE PREVIEW
+
+
+let productImage =
+document.getElementById("product-image");
+
+
+
+if(productImage){
+
+
+productImage.onchange=function(e){
+
+
+let reader = new FileReader();
+
+
+
+reader.onload=function(event){
+
+
+document.getElementById("image-preview").src =
+event.target.result;
+
+
+};
+
+
+
+reader.readAsDataURL(e.target.files[0]);
+
+
+};
+
+
+}
+
+
+
+
+
+
+
+// ADMIN TABS
+
+
+function showAdminSection(sectionId){
+
+
+let sections =
+document.querySelectorAll(".admin-section");
+
+
+
+sections.forEach(function(section){
+
+
+section.style.display="none";
+
+
+});
+
+
+
+let selected =
+document.getElementById(sectionId);
+
+
+
+if(selected){
+
+
+selected.style.display="block";
+
+
+}
+
+
+}
+
+
+
+
+
+// OPEN DASHBOARD FIRST
+
+
+window.addEventListener("load", function(){
+
+
+showAdminSection("dashboard-section");
+
+
+});
+
+// =======================
+// SEARCH ORDERS
+// =======================
+
+
+function searchOrders(){
+
+
+let input =
+document.getElementById("order-search")
+.value
+.toLowerCase();
+
+
+
+let orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+
+
+let box =
+document.getElementById("admin-orders");
+
+
+
+box.innerHTML="";
+
+
+
+let found = false;
+
+
+
+orders.forEach(function(order,index){
+
+
+let searchText =
+
+(order.orderNumber || "") +
+
+" " +
+
+(order.customerName || "");
+
+
+
+if(searchText.toLowerCase().includes(input)){
+
+
+found = true;
+
+
+
+let products = "";
+
+
+
+order.products.forEach(function(item){
+
+
+products +=
+
+item.name +
+" x" +
+item.quantity +
+"<br>";
+
+
+
+});
+
+
+
+box.innerHTML += `
+
+
+<div class="product-card">
+
+
+<h3>
+${order.orderNumber}
+</h3>
+
+
+<p>
+Customer: ${order.customerName}
+</p>
+
+
+<p>
+Phone: ${order.phone}
+</p>
+
+
+<p>
+Address: ${order.address}
+</p>
+
+
+<p>
+Products:
+<br>
+${products}
+</p>
+
+
+<h4>
+Total: $${order.total}
+</h4>
+
+
+
+<p>
+
+Status:
+
+<span class="${
+order.status.toLowerCase()
+}">
+
+${order.status}
+
+</span>
+
+</p>
+
+
+
+<button onclick="deleteOrder(${index})">
+
+Delete Order
+
+</button>
+
+
+</div>
+
+
+`;
+
+
+
+}
+
+
+});
+
+
+
+if(!found){
+
+
+box.innerHTML =
+"<h3>No matching order found</h3>";
+
+
+}
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+
+</html>
